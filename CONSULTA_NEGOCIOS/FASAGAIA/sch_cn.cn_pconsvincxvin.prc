@@ -1,0 +1,81 @@
+--
+-- CN_PCONSVINCXVIN  (Procedure) 
+--
+--  Dependencies: 
+--   STANDARD (Package)
+--   SYS_STUB_FOR_PURITY_ANALYSIS (Package)
+--   DBMS_OUTPUT (Synonym)
+--   VINCULACIONES (Synonym)
+--
+CREATE OR REPLACE PROCEDURE         CN_PConsVincXVin (
+    p_vinculacion_init IN VARCHAR2,
+    OUT_CURSOR OUT SYS_REFCURSOR
+) AS BEGIN
+    OPEN OUT_CURSOR FOR
+    SELECT
+        VINC_VINC,
+        VINC_PYIM,
+        VINC_PLAN,
+        VINC_NIT,
+        VINC_FCREA,
+        VINC_FRECIBE,
+        VINC_FDEVOL,
+        VINC_FRECDEV,
+        VINC_FACEPTADO,
+        VINC_SOLICITUD,
+        VINC_DEVOL,
+        VINC_SIGED,
+        VINC_VIIM,
+        VINC_USUCREA,
+        VINC_USURECIBE,
+        VINC_USUDEVOL,
+        VINC_USURECDEV,
+        VINC_USUACEPTA,
+        VINC_HUELLA,
+        VINC_ENTREVISTA,
+        VINC_FAX,
+        VINC_CORREO,
+        VINC_VBPEPS,
+        VINC_APODCTOS,
+        VINC_APOPODER,
+        VINC_APOCERTIF,
+        VINC_DOCENCARGO,
+        VINC_DOCUMENTO,
+        VINC_DOCPLANPAG,
+        VINC_OBSERV,
+        VINC_DECLA,
+        VINC_OPEINT,
+        VINC_INFFINAN,
+        VINC_SOPFINAN,
+        VINC_VBAREAS,
+        VINC_OCUPACION,
+        VINC_FORMATO,
+        VINC_ANEXOS,
+        VINC_SOCIOS,
+        VINC_ALERFINAN,
+        VINC_OTROTITU,
+        VINC_FRADCXC,
+        VINC_USURADCXC,
+        VINC_FACEPTACXC,
+        VINC_USUACEPTACXC,
+        VINC_RECHAZADA,
+        VINC_FORMINC,
+        VINC_FORMMAL
+    FROM
+        vinculaciones
+    WHERE
+        vinc_faceptado IS NULL
+        AND vinc_vinc = p_vinculacion_init;
+EXCEPTION
+    WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('ERROR');
+DBMS_OUTPUT.PUT_LINE('CODIGO : -1');
+END CN_PConsVincXVin;
+/
+
+
+GRANT EXECUTE ON CN_PCONSVINCXVIN TO RL_GRIFUS_CONS
+/
+
+GRANT EXECUTE ON CN_PCONSVINCXVIN TO RL_SCRIPTA
+/
+

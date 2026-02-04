@@ -1,0 +1,26 @@
+
+Programacion Orientada Objetos
+
+Profesora karla Sanchez
+
+Alumno Guiovanny Anatoli Caro Daza
+
+cedula 79848026
+
+
+para poder ingresar a la aplicacion se debe digitar en el formulario de loguin los siguientes datos
+
+usuario: guiovanny
+
+contrasena: 1234
+
+la base de datos se maneja en archivos de texto en la carpeta
+
+javaescritorio\Data
+
+en esta carpeta encontramos los datos de las 
+facturas,clientes,productos,usuarios y la configuracion del sistema
+
+estos archivos simulan una base de datos.
+
+

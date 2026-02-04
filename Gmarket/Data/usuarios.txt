@@ -1,0 +1,5 @@
+zulu|juan  Carlos|Zuluaga Cardona|1|123
+pepe|pedro|infante|2|456
+juan|avila|caicedo|1|123
+luis|luis|lopez|1|2020
+pedro|pedro|sanchez|1|3030

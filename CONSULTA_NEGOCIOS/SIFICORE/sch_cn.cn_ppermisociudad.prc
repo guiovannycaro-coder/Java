@@ -1,0 +1,32 @@
+--
+-- CN_PPERMISOCIUDAD  (Procedure) 
+--
+--  Dependencies: 
+--   STANDARD (Package)
+--   SYS_STUB_FOR_PURITY_ANALYSIS (Package)
+--   DBMS_OUTPUT (Synonym)
+--   ALIANZA_PERMISOS_COMERCIAL (Synonym)
+--
+CREATE OR REPLACE PROCEDURE            CN_PPermisoCiudad (
+    p_usuario_init IN VARCHAR2,
+	 p_ciudad_init IN VARCHAR2,
+    OUT_CURSOR OUT SYS_REFCURSOR
+) AS BEGIN
+    OPEN OUT_CURSOR FOR
+
+select permiso from ALIANZA_PERMISOS_COMERCIAL where usuario =  p_usuario_init and cod_ciudad = p_ciudad_init;
+
+EXCEPTION
+    WHEN OTHERS THEN DBMS_OUTPUT.PUT_LINE('ERROR');
+DBMS_OUTPUT.PUT_LINE('CODIGO : -1');
+RAISE;
+END CN_PPermisoCiudad;
+/
+
+
+GRANT EXECUTE ON CN_PPERMISOCIUDAD TO AL_CONSULTAS_NEGOCIOS
+/
+
+GRANT EXECUTE ON CN_PPERMISOCIUDAD TO RL_CN
+/
+
